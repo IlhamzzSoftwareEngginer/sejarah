@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertempuran Merah Putih Manado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #fff 60%, #d32f2f 100%);
+            color: #d32f2f;
+            min-height: 100vh;
+        }
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(211,47,47,0.08);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 40px;
+        }
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .navbar .logo img {
+            width: 36px;
+            height: 36px;
+        }
+        .navbar .logo span {
+            font-size: 1.2em;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #d32f2f;
+        }
+        .navbar .menu {
+            display: flex;
+            gap: 32px;
+        }
+        .navbar .menu a {
+            color: #d32f2f;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1em;
+            background: #fff;
+            padding: 4px 12px;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .navbar .menu a:hover {
+            background: #d32f2f;
+            color: #fff;
+        }
+        .hero {
+            text-align: left;
+            padding: 120px 40px 60px 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 2.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #d32f2f;
+        }
+        .hero h2 {
+            font-size: 1.4em;
+            font-weight: 400;
+            margin-bottom: 18px;
+            color: #b71c1c;
+        }
+        .hero p {
+            font-size: 1.1em;
+            margin-bottom: 32px;
+            color: #b71c1c;
+        }
+        .hero .btn-group {
+            display: flex;
+            gap: 18px;
+        }
+        .hero .btn {
+            padding: 12px 32px;
+            border-radius: 8px;
+            border: 2px solid #d32f2f;
+            background: #fff;
+            color: #d32f2f;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .hero .btn:hover {
+            background: #d32f2f;
+            color: #fff;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(211,47,47,0.08);
+            padding: 32px 24px;
+            color: #222;
+            position: relative;
+            z-index: 2;
+        }
+        .highlight {
+            background: #fff5f5;
+            border-left: 4px solid #d32f2f;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            color: #d32f2f;
+        }
+        .highlight.blue {
+            background: #fce4ec;
+            border-left: 4px solid #b71c1c;
+            color: #b71c1c;
+        }
+        .section {
+            margin-bottom: 32px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.7s cubic-bezier(.25,.8,.25,1);
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section h2 {
+            color: #d32f2f;
+            margin-bottom: 12px;
+            font-size: 1.3em;
+        }
+        .section .desc {
+            font-size: 1.08em;
+            margin-bottom: 8px;
+            color: #222;
+        }
+        ul {
+            padding-left: 18px;
+        }
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 12px 8px;
+            }
+            .hero {
+                padding: 100px 12px 40px 12px;
+            }
+            .container {
+                padding: 16px 8px;
+            }
+            .hero h1 {
+                font-size: 1.5em;
+            }
+        }
+        footer {
+            text-align: center;
+            padding: 18px 0;
+            background: #d32f2f;
+            color: #fff;
+            margin-top: 40px;
+            font-size: 1em;
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Flag_of_Indonesia.svg" alt="Logo">
+            <span>SEJARAH MANADO</span>
+        </div>
+        <div class="menu">
+            <a href="#">Beranda</a>
+            <a href="#tokoh">Tokoh</a>
+            <a href="#sejarah">Sejarah</a>
+            <a href="#latar-belakang">Latar Belakang</a>
+        </div>
+    </nav>
+    <section class="hero">
+        <h1>Pertempuran Merah Putih Manado</h1>
+        <h2>Peristiwa Bersejarah 14 Februari 1946</h2>
+        <p>
+            Latar belakang, tokoh, dan arti penting perjuangan rakyat Sulawesi Utara dalam mempertahankan kemerdekaan Indonesia.
+        </p>
+        <div class="btn-group">
+            <button class="btn" onclick="document.getElementById('sejarah').scrollIntoView({behavior:'smooth'})">Lihat Sejarah</button>
+            <button class="btn" onclick="document.getElementById('latar-belakang').scrollIntoView({behavior:'smooth'})">Lihat Latar Belakang</button>
+            <button class="btn" onclick="document.getElementById('tokoh').scrollIntoView({behavior:'smooth'})">Tokoh Pejuang</button>
+        </div>
+    </section>
+    <main class="container" id="sejarah">
+        <div class="highlight">
+            <strong>Latar Belakang Pertempuran Merah Putih di Manado (14 Februari 1946)</strong>
+            <div style="margin-top:16px;">
+                <button 
+                    style="
+                        padding: 8px 24px;
+                        border-radius: 6px;
+                        border: 2px solid #d32f2f;
+                        background: #fff;
+                        color: #d32f2f;
+                        font-weight: bold;
+                        cursor: pointer;
+                        transition: background 0.2s, color 0.2s;
+                    "
+                    onclick="document.getElementById('latar-belakang').scrollIntoView({behavior:'smooth'})"
+                >
+                    Baca Latar Belakang
+                </button>
+            </div>
+        </div>
+        <section class="section visible" style="margin-bottom:32px;">
+            <h2>Cerita Lengkap</h2>
+            <div class="desc">
+                Setelah Proklamasi Kemerdekaan Indonesia pada 17 Agustus 1945, kabar kemerdekaan itu sampai juga ke Sulawesi Utara. Rakyat Manado dan sekitarnya menyambutnya dengan penuh semangat, mereka mulai mengibarkan bendera Merah Putih sebagai tanda dukungan terhadap Republik. Namun, keadaan tidak berlangsung lama. Pada Oktober 1945, pasukan Sekutu mendarat di Manado dengan alasan untuk melucuti tentara Jepang, tetapi mereka membawa serta Belanda melalui organisasi NICA yang ingin menguasai kembali wilayah Indonesia. Belanda kemudian melarang pengibaran Merah Putih dan berusaha mengambil alih pemerintahan. Situasi ini menimbulkan kekecewaan dan kemarahan rakyat Sulawesi Utara, terutama para pemuda yang sebelumnya pernah dilatih militer oleh Belanda maupun Jepang.<br><br>
+                Ketegangan memuncak pada 14 Februari 1946. Para pemuda Manado dan Minahasa yang tergabung dari bekas Heiho, KNIL, dan organisasi pemuda, melakukan serangan mendadak terhadap markas Belanda. Dipimpin oleh tokoh-tokoh seperti Mayor Joop Taroreh, Kapten A.A. Maramis Worang, dan didukung semangat dari Sam Ratulangi sebagai tokoh nasional, mereka berhasil menduduki markas militer, menangkap perwira Belanda, dan sempat menguasai kota Manado. Peristiwa heroik ini kemudian dikenal sebagai Pertempuran Merah Putih, karena pengibaran bendera Merah Putih menjadi simbol perlawanan rakyat terhadap upaya Belanda menjajah kembali Indonesia.<br><br>
+                Meski pada akhirnya pemberontakan ini dapat dipadamkan oleh Belanda dengan bantuan pasukan Sekutu, Pertempuran Merah Putih di Manado meninggalkan jejak penting dalam sejarah perjuangan kemerdekaan. Perlawanan rakyat Sulawesi Utara menunjukkan bahwa semangat mempertahankan Republik tidak hanya muncul di Jawa dan Sumatra, tetapi juga bergelora di Indonesia Timur. Pertempuran ini menegaskan bahwa rakyat Manado dan Minahasa berdiri teguh dalam satu cita-cita: mempertahankan kemerdekaan Indonesia di bawah panji Merah Putih.
+            </div>
+        </section>
+    </main>
+    <main class="container" id="latar-belakang">
+        <div class="highlight">
+            <strong>Latar Belakang Pertempuran Merah Putih di Manado (14 Februari 1946)</strong>
+            <div style="margin-top:16px;">
+                <button 
+                    style="
+                        padding: 8px 24px;
+                        border-radius: 6px;
+                        border: 2px solid #d32f2f;
+                        background: #fff;
+                        color: #d32f2f;
+                        font-weight: bold;
+                        cursor: pointer;
+                        transition: background 0.2s, color 0.2s;
+                    "
+                    onclick="document.getElementById('tokoh').scrollIntoView({behavior:'smooth'})"
+                >
+                    Lihat Tokoh Pejuang
+                </button>
+            </div>
+        </div>
+        <section class="section">
+            <h2>1. Situasi Pasca Proklamasi (1945)</h2>
+            <div class="desc">
+                Setelah Indonesia memproklamasikan kemerdekaan pada 17 Agustus 1945, kabar itu sampai ke Manado dan Sulawesi Utara beberapa minggu kemudian.<br>
+                Rakyat Sulawesi Utara, termasuk Manado, menerima kabar itu dengan antusias dan mulai mengibarkan bendera Merah Putih.
+            </div>
+        </section>
+        <section class="section">
+            <h2>2. Masuknya Sekutu & Belanda</h2>
+            <div class="desc">
+                Pada akhir 1945, pasukan Sekutu datang ke Indonesia Timur untuk melucuti tentara Jepang.<br>
+                Namun, Belanda ikut menumpang masuk dengan tujuan mengembalikan kekuasaannya lewat NICA (Netherlands Indies Civil Administration).<br>
+                Di Manado, pasukan Belanda berusaha mengambil alih pemerintahan dan melarang pengibaran Merah Putih.
+            </div>
+        </section>
+        <section class="section">
+            <h2>3. Ketegangan Rakyat & Belanda</h2>
+            <div class="desc">
+                Pemuda-pemuda Manado dan Minahasa merasa dikhianati karena sebelumnya mereka dilatih oleh Belanda dan Jepang dalam bidang militer, tetapi setelah kemerdekaan justru tidak diakui.<br>
+                Tekanan dari Belanda yang ingin kembali berkuasa menimbulkan perlawanan rakyat.
+            </div>
+        </section>
+        <section class="section">
+            <h2>4. Meletusnya Pertempuran (14 Februari 1946)</h2>
+            <div class="desc">
+                Pada 14 Februari 1946, para pemuda yang sebagian besar adalah bekas Heiho dan KNIL melakukan pemberontakan melawan Belanda dan tentara Sekutu.<br>
+                Mereka berhasil menduduki markas militer, menangkap beberapa perwira Belanda, serta menguasai kota Manado untuk sementara.<br>
+                Peristiwa ini kemudian dikenal sebagai Pertempuran Merah Putih, karena menjadi simbol perjuangan mempertahankan kemerdekaan dan pengibaran Merah Putih di Manado.
+            </div>
+        </section>
+        <section class="section">
+            <h2>5. Arti Penting</h2>
+            <div class="desc">
+                Walaupun pemberontakan berhasil dipadamkan oleh Belanda, pertempuran ini menunjukkan bahwa rakyat Sulawesi Utara ikut berjuang menolak kembalinya penjajahan.<br>
+                Pertempuran Merah Putih di Manado juga memperkuat semangat nasionalisme di wilayah Indonesia Timur.
+            </div>
+        </section>
+        <div class="highlight blue" id="tokoh">
+            <strong>Tokoh Pimpinan & Pejuang</strong>
+            <ul>
+                <li><b>Mayor Alex Kawilarang</b> – perwira militer asal Manado, pernah berhubungan dengan KNIL, namun mendukung Republik.</li>
+                <li><b>Mayor J.F. (Joop) Taroreh</b> – salah satu tokoh militer pejuang.</li>
+                <li><b>Kapten Worang (A.A. Maramis Worang)</b> – tokoh pemimpin pemuda dan pejuang.</li>
+                <li><b>Letnan Kolonel Ventje Sumual</b> – kelak menjadi tokoh penting dalam militer Indonesia; pada masa itu ia termasuk pemuda perintis perjuangan.</li>
+                <li><b>Mayor R.R. (Robert) Wolter Mongisidi</b> – tokoh pemuda pejuang asal Sulawesi Selatan yang juga ikut memberi pengaruh semangat perlawanan di Sulawesi Utara.</li>
+                <li><b>Sam Ratulangi</b> – Gubernur Sulawesi pertama, walau tidak langsung memimpin pertempuran di Manado, beliau menjadi simbol dan inspirator perjuangan rakyat Sulawesi.</li>
+            </ul>
+            <div style="margin-top:10px;">
+                <b>Rentang Waktu:</b> 17 Agustus 1945 - 14 Februari 1946
+            </div>
+        </div>
+    </main>
+    <footer id="kontak">
+        &copy; 2025 Sejarah Indonesia | Pertempuran Merah Putih Manado
+        |By:Kelompok 2
+    </footer>
+    <script>
+        // Animasi muncul saat scroll
+        function revealSections() {
+            const sections = document.querySelectorAll('.section');
+            const windowHeight = window.innerHeight;
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                if (sectionTop < windowHeight - 60) {
+                    section.classList.add('visible');
+                }
+            });
+        }
+        window.addEventListener('scroll', revealSections);
+        window.addEventListener('load', revealSections);
+    </script>
+</body>
+</html>
